@@ -1,0 +1,13 @@
+# Docker ignore 文件
+node_modules
+npm-debug.log
+.git
+.github
+.gitignore
+README.md
+.env
+.nyc_output
+coverage
+.vscode
+*.md
+logs/*.log

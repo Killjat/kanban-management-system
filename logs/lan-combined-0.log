@@ -1,0 +1,29 @@
+2026-01-31T16:02:53: 📋 看板管理系统启动成功
+2026-01-31T16:02:53: 本地访问: http://localhost:3002
+2026-01-31T16:02:53: 局域网访问: http://192.168.10.65:3002
+2026-01-31T16:02:53: 健康检查: http://localhost:3002/api/health
+2026-01-31T16:02:53: ⚠️  注意：这是开发团队内部工具，仅限局域网访问
+2026-01-31T16:02:53: 已连接到SQLite数据库
+2026-01-31T16:02:53: 任务表已创建或已存在
+2026-01-31T16:02:53: 项目模板表已创建或已存在
+2026-01-31T16:02:53: 任务历史表已创建或已存在
+2026-01-31T16:02:53: 查询默认项目失败: SQLITE_ERROR: no such table: projects
+2026-01-31T16:02:53: 当前数据库版本: 0
+2026-01-31T16:02:53: 需要运行 8 个迁移
+2026-01-31T16:02:53: 运行迁移: add_projects_table (版本 1)
+2026-01-31T16:02:53: ✅ 迁移 add_projects_table 完成
+2026-01-31T16:02:53: 运行迁移: add_project_id_to_tasks (版本 2)
+2026-01-31T16:02:53: ✅ 迁移 add_project_id_to_tasks 完成
+2026-01-31T16:02:53: 运行迁移: add_project_members_table (版本 3)
+2026-01-31T16:02:53: ✅ 迁移 add_project_members_table 完成
+2026-01-31T16:02:53: 运行迁移: add_assignee_to_tasks (版本 4)
+2026-01-31T16:02:53: ✅ 迁移 add_assignee_to_tasks 完成
+2026-01-31T16:02:53: 运行迁移: add_tags_to_tasks (版本 5)
+2026-01-31T16:02:53: ✅ 迁移 add_tags_to_tasks 完成
+2026-01-31T16:02:53: 运行迁移: add_test_reports_table (版本 6)
+2026-01-31T16:02:53: ✅ 迁移 add_test_reports_table 完成
+2026-01-31T16:02:53: 运行迁移: add_test_status_to_tasks (版本 7)
+2026-01-31T16:02:53: ✅ 迁移 add_test_status_to_tasks 完成
+2026-01-31T16:02:53: 运行迁移: add_requires_testing_to_tasks (版本 8)
+2026-01-31T16:02:53: ✅ 迁移 add_requires_testing_to_tasks 完成
+2026-01-31T16:02:53: 所有迁移完成

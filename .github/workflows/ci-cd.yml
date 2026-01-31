@@ -22,10 +22,10 @@ jobs:
         cache: 'npm'
         
     - name: 安装依赖
-      run: npm ci
+      run: npm install
       
     - name: 运行测试
-      run: npm test || echo "暂无测试，跳过"
+      run: npm test
       
     - name: 代码质量检查
       run: |
@@ -34,6 +34,8 @@ jobs:
         echo "检查关键文件..."
         test -f server.js && echo "✅ server.js 存在"
         test -f package.json && echo "✅ package.json 存在"
+        test -d database && echo "✅ database 目录存在"
+        test -d routes && echo "✅ routes 目录存在"
 
   build:
     name: 构建
@@ -52,21 +54,24 @@ jobs:
         cache: 'npm'
         
     - name: 安装依赖
-      run: npm ci --only=production
+      run: npm install
+      
+    - name: 运行构建
+      run: npm run build
       
     - name: 创建部署包
       run: |
-        mkdir -p dist
-        cp -r . dist/
-        cd dist
-        rm -rf .git .github node_modules
-        npm ci --only=production
+        echo "创建部署包..."
+        cd build
+        tar -czf ../kanban-build.tar.gz .
+        cd ..
+        ls -la kanban-build.tar.gz
         
     - name: 上传构建产物
       uses: actions/upload-artifact@v4
       with:
         name: kanban-build
-        path: dist/
+        path: kanban-build.tar.gz
         retention-days: 7
 
   deploy:
@@ -83,6 +88,11 @@ jobs:
         name: kanban-build
         path: ./
         
+    - name: 解压构建产物
+      run: |
+        tar -xzf kanban-build.tar.gz
+        ls -la
+        
     - name: 部署到服务器
       run: |
         echo "🚀 开始部署看板管理系统..."
@@ -90,5 +100,5 @@ jobs:
         echo "🔖 版本: ${{ github.sha }}"
         echo "⏰ 时间: $(date)"
         echo ""
-        echo "⚠️  实际部署需要配置服务器连接信息"
-        echo "💡 建议使用 SSH 或 Docker 进行部署"
+        echo "✅ 构建产物已准备完成"
+        echo "💡 实际部署需要配置服务器连接信息"

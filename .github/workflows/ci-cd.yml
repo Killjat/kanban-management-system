@@ -59,6 +59,13 @@ jobs:
     - name: 运行构建
       run: npm run build
       
+    - name: 验证构建结果
+      run: |
+        echo "验证构建结果..."
+        ls -la build/
+        test -f build/server.js && echo "✅ server.js 已构建"
+        test -f build/package.json && echo "✅ package.json 已构建"
+        
     - name: 创建部署包
       run: |
         echo "创建部署包..."
